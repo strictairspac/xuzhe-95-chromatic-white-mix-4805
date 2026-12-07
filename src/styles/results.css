@@ -40,7 +40,40 @@
 .comparison-controls, .comparison-summaries, .comparison-group { margin-bottom: 1rem; }
 .comparison-controls .actions { margin-top: 1rem; flex-wrap: wrap; }
 .comparison-summaries h2 { margin-bottom: 0; }
+.comparison-summaries small { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .comparison-group table { width: 100%; table-layout: fixed; border-collapse: collapse; }
 .comparison-group th, .comparison-group td { padding: .6rem .35rem; text-align: start; vertical-align: top; overflow-wrap: anywhere; }
 .comparison-group tbody tr { border-top: 1px solid var(--line); }
 .comparison-group .pill { margin-block: .2rem; }
+
+/* 读数更正可信链路 */
+.handoff-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-bottom: 20px; padding: 0; }
+.handoff-summary > div { background: var(--panel); padding: 16px 18px; display: grid; gap: 4px; }
+.handoff-summary strong { font: 600 clamp(24px, 3vw, 34px) var(--code); color: var(--accent); }
+.handoff-summary strong.warn-text { color: var(--warn); }
+.handoff-summary strong.muted-text { color: var(--muted); }
+.handoff-summary span { font-size: 13px; color: var(--muted); }
+.run-choice-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.run-choice .pill { font-size: 11px; }
+.handoff-flag { background: color-mix(in oklch, var(--warn) 12%, var(--panel)); border: 1px solid var(--warn); padding: 11px 13px; font-size: 13px; display: grid; gap: 4px; }
+.handoff-flag strong { color: var(--warn); }
+.archived-note { border-left: 3px solid var(--muted); }
+.rerun-tip { margin: 12px 0 0; padding: 10px 13px; background: var(--panel-strong); font-size: 13px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.text-button { border: 0; background: none; padding: 0; color: var(--accent); font-weight: 600; font-size: inherit; }
+.good-feedback { color: var(--good); }
+.run-status-bar .actions { justify-content: space-between; margin-bottom: 10px; }
+.run-status-bar h2 { margin-bottom: 0; }
+
+.correction-ledger { margin-top: 20px; }
+.correction-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.correction-item { border: 1px solid var(--line); padding: 13px 15px; background: var(--bg); }
+.correction-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.correction-head small { color: var(--muted); margin-left: auto; }
+.correction-changes { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 6px; }
+.change-chip { font-size: 13px; background: var(--panel); border: 1px solid var(--line); padding: 4px 9px; }
+.change-chip del { color: var(--muted); }
+.correction-impact { margin: 0; font-size: 13px; }
+.correction-pill { margin-left: 8px; }
+@media (max-width: 720px) {
+  .handoff-summary { grid-template-columns: 1fr; }
+}

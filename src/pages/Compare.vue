@@ -2,8 +2,10 @@
 import { computed, ref } from 'vue'
 import { controls } from '../domain/controls'
 import { meta, rowTime } from '../core/workspace'
+import { runStatusLabel } from '../core/lineage'
 import { useWorkspace } from '../store'
 import SectionHead from '../components/SectionHead.vue'
+import type { Snapshot } from '../core/types'
 
 const app = useWorkspace()
 const baselineId = ref(app.state.runs[1]?.id ?? '')
@@ -38,6 +40,8 @@ const groups = computed(() => {
     { title: '参与演算的记录', rows: rows(new Map(left.inputs.map(name => [name, '已选'])), new Map(right.inputs.map(name => [name, '已选']))) },
   ]
 })
+
+const runTone = (status: Snapshot['status']) => status === 'current' ? 'good' : status === 'superseded' ? 'neutral' : 'warn'
 </script>
 
 <template>
@@ -51,12 +55,12 @@ const groups = computed(() => {
         <div class="form-grid">
           <label class="field"><span>基准演算</span><select v-model="baselineId">
             <option v-for="(run, index) in app.state.runs" :key="run.id" :value="run.id" :disabled="run.id === candidateId">
-              第 {{ app.state.runs.length - index }} 次 · {{ run.scenario }} · {{ rowTime(run.at) }}
+              第 {{ app.state.runs.length - index }} 次 · {{ run.scenario }} · {{ rowTime(run.at) }} · {{ runStatusLabel[run.status] }}
             </option>
           </select></label>
           <label class="field"><span>比较演算</span><select v-model="candidateId">
             <option v-for="(run, index) in app.state.runs" :key="run.id" :value="run.id" :disabled="run.id === baselineId">
-              第 {{ app.state.runs.length - index }} 次 · {{ run.scenario }} · {{ rowTime(run.at) }}
+              第 {{ app.state.runs.length - index }} 次 · {{ run.scenario }} · {{ rowTime(run.at) }} · {{ runStatusLabel[run.status] }}
             </option>
           </select></label>
         </div>
@@ -66,8 +70,8 @@ const groups = computed(() => {
         </div>
       </section>
       <div class="form-grid comparison-summaries">
-        <section class="panel" data-testid="baseline-result"><small>基准结论</small><h2>{{ baseline.result.headline }}</h2></section>
-        <section class="panel" data-testid="candidate-result"><small>比较结论</small><h2>{{ candidate.result.headline }}</h2></section>
+        <section class="panel" data-testid="baseline-result"><small>基准结论 · <StatusPill :tone="runTone(baseline.status)">{{ runStatusLabel[baseline.status] }}</StatusPill></small><h2>{{ baseline.result.headline }}</h2></section>
+        <section class="panel" data-testid="candidate-result"><small>比较结论 · <StatusPill :tone="runTone(candidate.status)">{{ runStatusLabel[candidate.status] }}</StatusPill></small><h2>{{ candidate.result.headline }}</h2></section>
       </div>
       <section v-for="group in groups" :key="group.title" class="panel comparison-group">
         <h2>{{ group.title }}</h2>
